@@ -38,7 +38,7 @@ const updateAttendance=async(req,res,next)=>{
         if(!errors.isEmpty()){
             return res.status(400).send({errors:errors.array()});
         }
-        const attendance=await Attendance.findByIdAndUpdate(req.params.id,{ 
+        await Attendance.findByIdAndUpdate(req.params.id,{ 
             employee:req.body.employee,
             date:req.body.date,
             status:req.body.status
@@ -50,7 +50,7 @@ const updateAttendance=async(req,res,next)=>{
 }
 const deleteAttendance=async(req,res,next)=>{
     try{
-        const attendance=await Attendance.findByIdAndDelete(req.params.id); 
+        await Attendance.findByIdAndDelete(req.params.id); 
         res.status(200).send('Attendance deleted successfully');
     } catch(error){
         next(error);

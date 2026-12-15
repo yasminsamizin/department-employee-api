@@ -10,6 +10,10 @@ const addEmployee = async (req, res,next) => {
         }
         const emp = new Employee({
             name: req.body.name,
+            email: req.body.email,
+            password: req.body.password,
+            role: req.body.role,
+            position: req.body.position,    
             salary: req.body.salary,
             department: req.body.department
         });
@@ -23,7 +27,9 @@ const addEmployee = async (req, res,next) => {
 // Read
 const showEmployees = async (req, res,next) => {
     try {
-        const emps = await Employee.find().populate('department');
+        const emps = await Employee.find()
+        .select('-_id name email  position  department')
+        .populate('department','name -_id');
         res.status(200).json(emps);
     } catch (error) {
         next(error);
@@ -33,7 +39,7 @@ const showEmployees = async (req, res,next) => {
 // Read one by id
 const getEmployeeById = async (req, res,next) => {
     try {
-        const emp = await Employee.findById(req.params.id).populate('department');
+        const emp = await Employee.findById(req.params.id).populate('department','name');
         if (!emp) return res.status(404).send({ message: 'Employee not found' });
         res.status(200).json(emp);
     } catch (error) {
@@ -50,6 +56,10 @@ const updateEmployee = async (req, res,next) => {
         }
         const emp = await Employee.findByIdAndUpdate(req.params.id, {
             name: req.body.name,
+            email: req.body.email,
+            password: req.body.password,
+            role: req.body.role,
+            position: req.body.position,
             salary: req.body.salary,
             department: req.body.department
         }, { new: true, runValidators: true });

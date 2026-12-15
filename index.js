@@ -1,6 +1,5 @@
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
-
+const dns= require( 'dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 require('dotenv').config();
 
 const express = require('express');
@@ -13,6 +12,7 @@ const projectRoutes = require('./routes/projectRoutes.js');
 const authRoutes = require('./routes/authRoutes.js');
 
 const app = express();
+app.disable('x-powered-by');
 app.use(express.json());
 
 

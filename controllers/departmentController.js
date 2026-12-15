@@ -8,13 +8,16 @@ const addDept = async (req, res,next) => {
         if (!errors.isEmpty()) {
             return res.status(400).json({ errors: errors.array() });
         }
-
+        const existingDept = await Department.findOne({ name: req.body.name });
+        if (existingDept) {
+            return res.status(400).json({ message: 'Department already exists' });
+        }
         const dept = new Department({
             name: req.body.name,
             location: req.body.location
         });
         await dept.save();
-        res.status(201).send('Department added successfully');
+        res.status(201).json({ message: 'Department added successfully' });
     } catch (error) {
         next(error);
     }
@@ -23,7 +26,7 @@ const addDept = async (req, res,next) => {
 // Read
 const showDepts = async (req, res,next) => {
     try {
-        const depts = await Department.find();
+        const depts = await Department.find().populate('employees', 'email name position');
         res.status(200).json(depts);
     } catch (error) {
         next(error);
@@ -41,8 +44,8 @@ const updateDept = async (req, res,next) => {
             name: req.body.name,
             location: req.body.location
         }, { new: true, runValidators: true });
-        if (!dept) return res.status(404).send({ message: 'Department not found' });
-        res.send('Department updated successfully');
+        if (!dept) return res.status(404).json({ message: 'Department not found' });
+        res.json({ message: 'Department updated successfully' });
     } catch (error) {
         next(error);
     }
@@ -52,8 +55,8 @@ const updateDept = async (req, res,next) => {
 const deleteDept = async (req, res,next) => {
     try {
         const dept = await Department.findByIdAndDelete(req.params.id);
-        if (!dept) return res.status(404).send({ message: 'Department not found' });
-        res.send('Department deleted successfully');
+        if (!dept) return res.status(404).json({ message: 'Department not found' });
+        res.json({ message: 'Department deleted successfully' });
     } catch (error) {
         next(error);
     }

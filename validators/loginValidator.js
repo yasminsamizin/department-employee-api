@@ -1,10 +1,10 @@
 const {body}=require('express-validator');
-const User=require('../models/User.js');
+const Employee=require('../models/Employee.js');
 
 const logInRules=[
     body('email').notEmpty().withMessage('Email is required').isEmail().withMessage('Invalid email format').custom(async(value)=>{
-        const user=await User.findOne({email:value});
-        if(!user){
+        const employee=await Employee.findOne({email:value});
+        if(!employee){
             throw new Error('Invalid email or password');
         }
     }),

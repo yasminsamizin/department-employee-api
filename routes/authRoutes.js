@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const{registerUser,
-logInUser
+const{registerEmployee,
+logInEmployee
 }=require('../controllers/authController.js');
-const {UserRules}=require('../validators/authValidator.js');
+const {EmployeeRules}=require('../validators/authValidator.js');
 const {logInRules}=require('../validators/loginValidator.js');
 
-router.post('/register',UserRules,registerUser);
-router.post('/login',logInRules,logInUser);
+router.post('/register',EmployeeRules,registerEmployee);
+router.post('/login',logInRules,logInEmployee);
 module.exports=router;
