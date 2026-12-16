@@ -159,3 +159,11 @@ Content-Type:application/json
 GET http://localhost:3000/showProjects
 
 
+
+POST http://localhost:3000/ask
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "question": "مين الموظفين اللي شغالين في المشاريع الحالية، وإيه أكتر قسم فيه موظفين؟"
+}

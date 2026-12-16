@@ -10,6 +10,8 @@ const departmentRoutes = require('./routes/departmentRoutes.js');
 const attendanceRoutes = require('./routes/attendanceRoutes.js');
 const projectRoutes = require('./routes/projectRoutes.js');
 const authRoutes = require('./routes/authRoutes.js');
+const aiRoutes = require('./routes/aiRoutes');
+
 
 const app = express();
 app.disable('x-powered-by');
@@ -26,6 +28,7 @@ app.use(departmentRoutes);
 app.use(attendanceRoutes);
 app.use(projectRoutes);
 app.use(authRoutes);
+app.use('/api/ai', aiRoutes);
 
 const errorMiddleware = require('./errorMiddleware.js');
 app.use(errorMiddleware);
