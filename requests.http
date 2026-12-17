@@ -158,12 +158,33 @@ Content-Type:application/json
 ### show projects
 GET http://localhost:3000/showProjects
 
+###
 
-
-POST http://localhost:3000/ask
+POST http://localhost:3000/api/ai/ask
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
   "question": "مين الموظفين اللي شغالين في المشاريع الحالية، وإيه أكتر قسم فيه موظفين؟"
+}
+
+### 1. رفع ملف لائحة الشركة PDF (بحساب Admin)
+POST http://localhost:3000/api/ai/upload-policy
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=BoundaryName
+
+--BoundaryName
+Content-Disposition: form-data; name="policyFile"; filename="company-policy.pdf"
+Content-Type: application/pdf
+
+< ./policyFile.pdf
+--BoundaryName--
+
+### 2. سؤال المساعد الذكي عن محتوى الـ PDF (بأي حساب موظف)
+POST http://localhost:3000/api/ai/ask-policy
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "question": "إيه هي سياسة الإجازات والعمل عن بعد في الشركة؟"
 }
